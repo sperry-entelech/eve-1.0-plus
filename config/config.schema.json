@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Eve 1 Configuration",
+  "description": "Configuration schema for Eve signal bot",
+  "type": "object",
+  "properties": {
+    "discord": {
+      "type": "object",
+      "description": "Discord bot configuration",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Discord bot token"
+        },
+        "signals_channel_id": {
+          "type": "string",
+          "description": "Channel ID for posting signals"
+        },
+        "subscriber_role_id": {
+          "type": "string",
+          "description": "Role ID for subscribers"
+        },
+        "guild_id": {
+          "type": "string",
+          "description": "Server (guild) ID"
+        }
+      },
+      "required": ["token", "signals_channel_id", "subscriber_role_id"]
+    },
+    "telegram": {
+      "type": "object",
+      "description": "Telegram bot configuration",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Telegram bot token"
+        },
+        "chat_id": {
+          "type": "string",
+          "description": "Chat/channel ID for posting signals"
+        }
+      },
+      "required": ["token", "chat_id"]
+    },
+    "stripe": {
+      "type": "object",
+      "description": "Stripe payment configuration",
+      "properties": {
+        "secret_key": {
+          "type": "string",
+          "description": "Stripe secret API key"
+        },
+        "webhook_secret": {
+          "type": "string",
+          "description": "Stripe webhook signing secret"
+        },
+        "monthly_price_id": {
+          "type": "string",
+          "description": "Stripe price ID for monthly subscription"
+        },
+        "annual_price_id": {
+          "type": "string",
+          "description": "Stripe price ID for annual subscription"
+        },
+        "trial_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 90,
+          "default": 0,
+          "description": "Free trial period in days"
+        }
+      },
+      "required": ["secret_key", "webhook_secret", "monthly_price_id"]
+    },
+    "admin": {
+      "type": "object",
+      "description": "Admin interface configuration",
+      "properties": {
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Admin login password"
+        },
+        "host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Admin interface bind address"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 8000,
+          "description": "Admin interface port"
+        }
+      },
+      "required": ["password"]
+    },
+    "database": {
+      "type": "object",
+      "description": "Database configuration",
+      "properties": {
+        "url": {
+          "type": "string",
+          "default": "sqlite:///eve.db",
+          "description": "Database connection URL"
+        }
+      }
+    },
+    "queue": {
+      "type": "object",
+      "description": "Signal queue configuration",
+      "properties": {
+        "poll_interval_seconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 5,
+          "description": "How often to check for pending signals"
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 10,
+          "description": "Maximum delivery retry attempts"
+        },
+        "retry_backoff_multiplier": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 2,
+          "description": "Exponential backoff multiplier for retries"
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "description": "Signal defaults",
+      "properties": {
+        "max_per_hour": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "Maximum signals allowed per hour"
+        },
+        "default_expiry_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168,
+          "default": 24,
+          "description": "Default signal expiry if not specified"
+        }
+      }
+    }
+  },
+  "required": ["admin"],
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+# Eve 1 Dependencies
+
+# Discord bot
+discord.py>=2.3.0
+
+# Telegram bot
+python-telegram-bot>=20.0
+
+# Web framework for admin
+flask>=3.0.0
+
+# Payment processing
+stripe>=7.0.0
+
+# Database ORM
+sqlalchemy>=2.0.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# HTTP requests (for webhooks, etc.)
+httpx>=0.25.0
+
+# Date/time handling
+python-dateutil>=2.8.0
+
+# Error tracking (optional)
+sentry-sdk>=1.0.0
+
+# Development dependencies
+pytest>=7.0.0
+black>=23.0.0
+ruff>=0.1.0
